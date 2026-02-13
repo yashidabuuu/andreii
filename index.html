@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Proposal</title>
+    <!-- Google Fonts for Lustria Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Lustria&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0e0e0; /* Soft wine-red background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+        .popup {
+            background-color: white;
+            border: 2px solid #722F37; /* Deep wine red border */
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .question {
+            display: none;
+        }
+        .celebration {
+            display: none;
+            flex-direction: column;
+            max-height: 80vh;
+            overflow-y: auto;
+            font-family: 'Lustria', serif; /* Lustria font applied here */
+            color: #722F37; /* Wine red text */
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #yes {
+            background-color: #722F37; /* Wine red for Yes */
+            color: white;
+        }
+        #no {
+            background-color: #b8a8a8; /* Muted wine tone for No */
+            color: #722F37;
+        }
+        .big-yes {
+            font-size: 24px !important;
+            padding: 15px 30px !important;
+        }
+        .stickers {
+            font-size: 50px;
+            margin: 10px;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        audio {
+            display: none; /* Hidden, but plays automatically */
+        }
+        #loveLetter {
+            font-size: 18px;
+            line-height: 1.5;
+            margin: 20px 0;
+            white-space: pre-wrap;
+            color: #722F37; /* Wine red for letter text */
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music: Alexandra by Reality Club -->
+    <audio id="bgMusic" loop>
+        <source src="alexandra-reality-club.mp3" type="audio/mpeg">
+        <!-- Download the song legally from a site like YouTube Audio Library or Pixabay. Replace with your file. -->
+        Your browser does not support the audio element.
+    </audio>
+
+    <div id="popup" class="popup">
+        <img src="heart.jpg" alt="Heart" style="width: 100px; height: auto;">
+        <h1>HII MEWWIIEEE</h1>
+        <button onclick="showQuestion()">Click to Continue</button>
+    </div>
+
+    <div id="question" class="question popup">
+        <img src="romantic scene 2.jpg" alt="Romantic Scene" style="width: 200px; height: auto;">
+        <h1>Will you be my Valentine?</h1>
+        <button id="yes" onclick="celebrate()">Yes</button>
+        <button id="no" onclick="handleNo()">No</button>
+    </div>
+
+    <div id="celebration" class="celebration popup">
+        <img src="celeb.gif" alt="Celebration" style="width: 200px; height: auto;">
+        <div class="stickers">🎉❤️💖🌹🥰</div>
+        <h1>Yay!!! I knew it</h1>
+        <p>Best Valentines Ever</p>
+        <p>Get ready for the best date ever!</p>
+        
+        <!-- Love Letter Section -->
+        <h2>My Love Letter to You</h2>
+        <div id="loveLetter"></div>
+        <img src="us.jpg" alt="Us Together 1" style="width: 200px; height: auto;">
+        <img src="us2.jpg" alt="Us Together 2" style="width: 200px; height: auto;">
+        <p>I still and will always care for you baii, HAPPY VALENTINES DAY!</p>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const loveLetterText = "hehe I know you already want me to stop courting you na, but I really miss being your suitor, and I want to celebrate this special day with nobody else but you";
+
+        // Play music on page load
+        window.onload = function() {
+            const music = document.getElementById('bgMusic');
+            music.play().catch(() => {
+                document.addEventListener('click', () => music.play(), { once: true });
+            });
+        };
+
+        function showQuestion() {
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('question').style.display = 'block';
+        }
+
+        function handleNo() {
+            noCount++;
+            const yesBtn = document.getElementById('yes');
+            const noBtn = document.getElementById('no');
+
+            yesBtn.classList.add('big-yes');
+
+            if (noCount === 1) {
+                noBtn.textContent = 'Are you sure?';
+            } else if (noCount === 2) {
+                noBtn.textContent = 'Try again';
+            } else if (noCount >= 3) {
+                noBtn.textContent = 'Last chance';
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('question').style.display = 'none';
+            document.getElementById('celebration').style.display = 'flex';
+            // Start typing the love letter
+            typeLetter();
+        }
+
+        function typeLetter() {
+            const letterDiv = document.getElementById('loveLetter');
+            let index = 0;
+            const interval = setInterval(() => {
+                if (index < loveLetterText.length) {
+                    letterDiv.textContent += loveLetterText[index];
+                    index++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 100); // Adjust speed: 100ms per character for slow typing
+        }
+    </script>
+</body>
+</html>
